@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Цифровая лаборатория качества МАЗ | Интерактивный стенд</title>
+  <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">МАЗ</div>
+      <div>
+        <h1 class="brand-title">Цифровая лаборатория качества ОАО «МАЗ»</h1>
+        <p class="brand-sub">Как математика и статистика помогают делать надёжные грузовики и автобусы</p>
+      </div>
+    </div>
+    <div class="top-btns">
+      <button class="btn btn-ghost" id="btnResetStudy">Сбросить настройки</button>
+      <button class="btn btn-ghost" id="btnDownloadTxt">📄 Скачать текстовый отчёт (.txt)</button>
+    </div>
+  </header>
+
+  <nav class="nav-bar">
+    <button class="nav-pill active" data-screen="home">🏭 Все участки завода</button>
+    <button class="nav-pill" data-screen="cnc">1. Точность станка</button>
+    <button class="nav-pill" data-screen="weld">2. Прочность сварки</button>
+    <button class="nav-pill" data-screen="zip">3. Склад запчастей</button>
+    <button class="nav-pill" data-screen="gears">4. Закалка шестерён</button>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== ГЛАВНАЯ ==================== -->
+    <section class="screen active" id="screen-home">
+      <div class="guide-banner">
+        <div class="guide-steps">
+          <span class="step-badge"><span class="step-num">1</span> Выбери любой участок завода</span>
+          <span>→</span>
+          <span class="step-badge"><span class="step-num">2</span> Двигай ползунки и запускай опыты</span>
+          <span>→</span>
+          <span class="step-badge"><span class="step-num">3</span> Скачай понятный текстовый отчёт сверху</span>
+        </div>
+
+        <div class="info-wrap">
+          <button class="info-trigger" type="button">
+            <span class="info-icon-circle">i</span> Что это за сайт?
+          </button>
+          <div class="info-popover">
+            <p><strong>Что мы здесь делаем:</strong> на примере четырёх реальных цехов завода МАЗ показываем, как с помощью статистики ловить брак, проверять сварку, закупать запчасти и испытывать детали.</p>
+            <p><strong>Как пользоваться:</strong> открой любую карточку ниже, крути ползунки или нажимай зелёную кнопку опыта — графики и выводы перестроятся сразу, а кнопка в шапке сформирует готовый текстовый отчёт (.txt).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="station-card" data-goto="cnc">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div class="station-icon">⚙️</div>
+            <div>
+              <h3>1. Точность токарного станка</h3>
+              <p>Станок вытачивает стальную ось колеса ровно под 90 мм. Посмотри, как вовремя заметить, что резец начал стачиваться, ещё до появления первой бракованной детали.</p>
+            </div>
+          </div>
+          <div class="station-footer">
+            <span class="badge badge-warn" id="homeBadgeCnc">Резец чуть сместился</span>
+            <span style="color:var(--blue);font-weight:700;font-size:13.5px;">Открыть станок →</span>
+          </div>
+        </div>
+
+        <div class="station-card" data-goto="weld">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div class="station-icon">⚡</div>
+            <div>
+              <h3>2. Прочность сварки кабины</h3>
+              <p>Свариваем два стальных листа кабины грузовика и тянем их до разрыва! Подбери безопасную силу тока и узнай, когда пора чистить сварочный электрод.</p>
+            </div>
+          </div>
+          <div class="station-footer">
+            <span class="badge badge-ok" id="homeBadgeWeld">Безопасный ток: от 8,55 кА</span>
+            <span style="color:var(--blue);font-weight:700;font-size:13.5px;">Проверить сварку →</span>
+          </div>
+        </div>
+
+        <div class="station-card" data-goto="zip">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div class="station-icon">📦</div>
+            <div>
+              <h3>3. Склад запчастей для конвейера</h3>
+              <p>Оборудование в цехе иногда ломается. Подбери, сколько запасных деталей держать на складе каждый месяц, чтобы конвейер не простаивал и склад не пустовал.</p>
+            </div>
+          </div>
+          <div class="station-footer">
+            <span class="badge badge-warn" id="homeBadgeZip">Оптимально: 5 шт. в месяц</span>
+            <span style="color:var(--blue);font-weight:700;font-size:13.5px;">Рассчитать склад →</span>
+          </div>
+        </div>
+
+        <div class="station-card" data-goto="gears">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div class="station-icon">🔥</div>
+            <div>
+              <h3>4. Закалка шестерён в печи</h3>
+              <p>Мастера улучшили работу печи, проверили по 25 шестерён, но им не поверили, списав успех на везение. Узнай, сколько деталей нужно для честной проверки!</p>
+            </div>
+          </div>
+          <div class="station-footer">
+            <span class="badge badge-blue" id="homeBadgeGears">Для проверки нужно 124 шт.</span>
+            <span style="color:var(--blue);font-weight:700;font-size:13.5px;">Запустить проверку →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ВКЛАДКА 1: СТАНОК ==================== -->
+    <section class="screen" id="screen-cnc">
+      <div class="guide-banner">
+        <div class="guide-steps">
+          <span class="step-badge"><span class="step-num">1</span> Нажми «Выточить ещё смену» или подвигай ползунки</span>
+          <span>→</span>
+          <span class="step-badge"><span class="step-num">2</span> Нажми «Выровнять станок в центр»</span>
+        </div>
+
+        <div class="info-wrap">
+          <button class="info-trigger" type="button">
+            <span class="info-icon-circle">i</span> О расчёте и данных
+          </button>
+          <div class="info-popover">
+            <p><strong>Что мы высчитываем:</strong> не уплыл ли размер деталей в сторону от идеала (90 мм), каков запас точности станка и сколько бракованных деталей на миллион штук рискует выпустить цех.</p>
+            <p><strong>Какие данные вводятся:</strong> сдвиг резца (подналадка станка в микрометрах), разрешённый коридор погрешности (±мкм), а под спойлером внизу можно вставить свои замеры диаметра деталей.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-layout">
+        <div>
+          <div class="card">
+            <h3 class="card-title">Управление станком</h3>
+
+            <button class="btn btn-action" id="btnMachineShift">▶ Выточить ещё смену (5 деталей)</button>
+
+            <div style="margin-top:12px;">
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);">
+                <span id="lblLslEdge">−15 мкм</span>
+                <span>Идеал 90,000 мм</span>
+                <span id="lblUslEdge">+15 мкм</span>
+              </div>
+              <div class="caliper-bar" title="Зелёная полоса — годный размер; кружок — куда сейчас бьёт станок">
+                <div class="caliper-center"></div>
+                <div class="caliper-dot" id="cncCaliperDot" style="left:58%;"></div>
+              </div>
+              <div style="text-align:center;font-size:12px;color:var(--muted);" id="cncCaliperCaption">
+                Среднее отклонение сейчас: +3,16 мкм
+              </div>
+            </div>
+
+            <div class="slider-block" style="margin-top:14px;">
+              <div class="slider-head">
+                <span>Подкрутить резец (после 19-й смены)</span>
+                <span class="slider-val" id="valCncOffset">0,0 мкм</span>
+              </div>
+              <input type="range" id="rngCncOffset" min="-6" max="5" step="0.2" value="0">
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-head">
+                <span>Разрешённая погрешность (±мкм)</span>
+                <span class="slider-val" id="valCncTol">±15 мкм</span>
+              </div>
+              <input type="range" id="rngCncTol" min="8" max="25" step="1" value="15">
+            </div>
+
+            <div class="btn-grid-2">
+              <button class="btn btn-primary" id="btnCncCenter">🔧 Выровнять в центр</button>
+              <button class="btn btn-warn" id="btnCncWear">⚠️ Сточить резец</button>
+            </div>
+
+            <div id="cncStatusBox" class="status-pill-box warn"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="stat-strip">
+            <div class="stat-box">
+              <div class="stat-label">Индекс точности станка (норма ≥ 1,33)</div>
+              <div class="stat-value" id="kpiCncCpk">1,07</div>
+              <div class="stat-hint" id="kpiCncCpkHint">Нужна настройка</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Риск брака на 1 миллион деталей</div>
+              <div class="stat-value" id="kpiCncPpm">675 шт.</div>
+              <div class="stat-hint" id="kpiCncPpmHint">По стандарту автопрома ≤ 63</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Проверено смен / всего деталей</div>
+              <div class="stat-value" id="kpiCncCount">30 / 150</div>
+              <div class="stat-hint" id="kpiCncActualOut">Реально вышло в брак: 0 шт.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Как менялся средний размер деталей от смены к смене</span>
+              <span style="font-size:12px;font-weight:500;color:var(--muted);">Оранжевый кружок — сигнал: 8 смен подряд размер уходил вверх</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="cvCncChart" class="chart-canvas tall"></canvas>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title">
+              <span>Разброс размеров всех деталей между границами годности</span>
+              <span style="font-size:12px;font-weight:500;color:var(--muted);">Красные пунктиры — за ними начинается брак</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="cvCncHist" class="chart-canvas"></canvas>
+            </div>
+          </div>
+
+          <details class="math-drawer">
+            <summary>Открыть точные расчётные показатели и ввод своих замеров</summary>
+            <div class="drawer-body">
+              <div class="two-charts">
+                <table class="mini-table" id="tblCncDetails"></table>
+                <div>
+                  <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Замеры по сменам (по 5 чисел в строке, в мкм):</label>
+                  <textarea id="txtCncRaw" rows="5"></textarea>
+                  <button class="btn btn-soft" style="margin-top:6px;" id="btnCncApplyRaw">Пересчитать по этим числам</button>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ВКЛАДКА 2: СВАРКА ==================== -->
+    <section class="screen" id="screen-weld">
+      <div class="guide-banner">
+        <div class="guide-steps">
+          <span class="step-badge"><span class="step-num">1</span> Выбери силу тока и степень износа жала электрода</span>
+          <span>→</span>
+          <span class="step-badge"><span class="step-num">2</span> Нажми «Сварить и проверить на разрыв!» (или ткни в график)</span>
+        </div>
+
+        <div class="info-wrap">
+          <button class="info-trigger" type="button">
+            <span class="info-icon-circle">i</span> О расчёте и данных
+          </button>
+          <div class="info-popover">
+            <p><strong>Что мы высчитываем:</strong> какую нагрузку выдержит сварная точка при выбранном токе, при каком минимальном токе сварка точно не оторвётся и не пора ли зачистить медный электрод.</p>
+            <p><strong>Какие данные вводятся:</strong> сила сварочного тока (в килоамперах) и процент износа электрода; также можно кликнуть мышкой в любое место графика, чтобы проверить конкретный замер прочности.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-layout">
+        <div>
+          <div class="card">
+            <h3 class="card-title">Настройка сварочного аппарата</h3>
+
+            <div class="slider-block">
+              <div class="slider-head">
+                <span>Сила сварочного тока</span>
+                <span class="slider-val" id="valWeldCurrent">9,8 кА</span>
+              </div>
+              <input type="range" id="rngWeldCurrent" min="7.2" max="12.2" step="0.1" value="9.8">
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-head">
+                <span>Износ медного электрода</span>
+                <span class="slider-val" id="valWeldWear">Новый (0 %)</span>
+              </div>
+              <input type="range" id="rngWeldWear" min="0" max="100" step="5" value="0">
+            </div>
+
+            <div class="weld-visual">
+              <div class="nugget-preview" title="Как выглядит расплавленное ядро внутри двух сваренных листов стали">
+                <div class="nugget-sheet-line"></div>
+                <div class="nugget-core" id="weldNuggetCore" style="width:28px;height:16px;"></div>
+              </div>
+              <div style="font-size:13px;">
+                <div><strong>Размер сварной капли:</strong> <span id="lblNuggetMm">~5,4 мм</span></div>
+                <div style="color:var(--muted);font-size:12px;" id="lblNuggetNote">Хороший прогрев металла</div>
+              </div>
+            </div>
+
+            <button class="btn btn-action" id="btnPullWeld">⚡ Сварить и проверить на разрыв!</button>
+
+            <div id="weldStatusBox" class="status-pill-box ok"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="stat-strip">
+            <div class="stat-box">
+              <div class="stat-label">Нагрузка разрыва вашего образца</div>
+              <div class="stat-value" id="kpiWeldLast">8,22 кН</div>
+              <div class="stat-hint" id="kpiWeldCorridor">Ожидаемый коридор: 7,76…8,70 кН</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Безопасный минимум тока</div>
+              <div class="stat-value" id="kpiWeldImin">8,55 кА</div>
+              <div class="stat-hint">Чтобы точка держала ≥ 6,80 кН</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Насколько ток объясняет прочность</div>
+              <div class="stat-value" id="kpiWeldR2">92,5 %</div>
+              <div class="stat-hint" id="kpiWeldCount">Проверено 96 образцов</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title">
+              <span>Прочность сварки в зависимости от силы тока (можно кликать по графику!)</span>
+              <span style="font-size:12px;font-weight:500;color:var(--muted);">Голубая полоса — нормальный разброс исправного аппарата</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="cvWeldReg" class="chart-canvas tall" style="cursor:crosshair;"></canvas>
+            </div>
+          </div>
+
+          <details class="math-drawer">
+            <summary>Открыть уравнение зависимости и проверку точности модели</summary>
+            <div class="drawer-body">
+              <div class="two-charts">
+                <table class="mini-table" id="tblWeldDetails"></table>
+                <div class="chart-box">
+                  <canvas id="cvWeldResid" class="chart-canvas" style="height:190px;"></canvas>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ВКЛАДКА 3: СКЛАД ЗИП ==================== -->
+    <section class="screen" id="screen-zip">
+      <div class="guide-banner">
+        <div class="guide-steps">
+          <span class="step-badge"><span class="step-num">1</span> Двигай ползунок запаса деталей на складе</span>
+          <span>→</span>
+          <span class="step-badge"><span class="step-num">2</span> Добейся, чтобы красные месяцы простоев почти исчезли</span>
+        </div>
+
+        <div class="info-wrap">
+          <button class="info-trigger" type="button">
+            <span class="info-icon-circle">i</span> О расчёте и данных
+          </button>
+          <div class="info-popover">
+            <p><strong>Что мы высчитываем:</strong> сколько месяцев из четырёх лет цех отработает без остановки конвейера, как часто в среднем ломается оснастка и сколько запчастей выгодно держать на складе.</p>
+            <p><strong>Какие данные вводятся:</strong> количество запасных комплектов на месяц (от 1 до 7 шт.), учёт пиковых нагрузок при запуске новой модели автобуса, а кликом по любой клетке календаря можно менять число поломок в конкретном месяце.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-layout">
+        <div>
+          <div class="card">
+            <h3 class="card-title">Настройка склада запчастей</h3>
+
+            <div class="slider-block">
+              <div class="slider-head">
+                <span>Класть на склад каждый месяц</span>
+                <span class="slider-val" id="valZipStock">4 шт.</span>
+              </div>
+              <input type="range" id="rngZipStock" min="1" max="7" step="1" value="4">
+            </div>
+
+            <div class="slider-block">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13.5px;font-weight:600;">
+                <input type="checkbox" id="chkZipChangeover" checked style="width:17px;height:17px;accent-color:var(--blue);">
+                Учитывать авралы при запуске новых моделей
+              </label>
+            </div>
+
+            <button class="btn btn-action" id="btnSim48Months">🎲 Смоделировать новые 4 года работы</button>
+            <button class="btn btn-soft" style="width:100%;margin-top:8px;" id="btnZipRestoreStudy">Вернуть исходный журнал цеха</button>
+
+            <div id="zipStatusBox" class="status-pill-box warn"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="stat-strip">
+            <div class="stat-box">
+              <div class="stat-label">Спокойных месяцев без простоя</div>
+              <div class="stat-value" id="kpiZipOkMonths">44 из 48 (91,7 %)</div>
+              <div class="stat-hint">Цель завода: хотя бы 95 %</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Остановок линии из-за нехватки</div>
+              <div class="stat-value" id="kpiZipShortages">4 мес.</div>
+              <div class="stat-hint">Нажми на любую клетку ниже для правки</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Среднее время работы до поломки</div>
+              <div class="stat-value" id="kpiZipT0">179,5 ч</div>
+              <div class="stat-hint" id="kpiZipWeekProb">Шанс недели без поломок: 64 %</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>Календарь работы цеха за 48 месяцев (нажми на месяц, чтобы добавить поломку)</span>
+              <span style="font-size:12px;font-weight:500;color:var(--muted);">Зелёный — запчастей хватило • Красный — не хватило, конвейер встал!</span>
+            </div>
+            <div class="months-grid" id="zipCalendarGrid"></div>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title">
+              <span>Сравнение реальных поломок в цехе с книжной формулой</span>
+              <span style="font-size:12px;font-weight:500;color:var(--muted);">В жизни поломки иногда идут «пачками» по 5–6 штук в месяц</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="cvZipBars" class="chart-canvas"></canvas>
+            </div>
+          </div>
+
+          <details class="math-drawer">
+            <summary>Открыть математические критерии Пуассона и Вейбулла</summary>
+            <div class="drawer-body">
+              <div class="two-charts">
+                <table class="mini-table" id="tblZipDetails"></table>
+                <div class="chart-box">
+                  <canvas id="cvZipCdf" class="chart-canvas" style="height:190px;"></canvas>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ВКЛАДКА 4: ШЕСТЕРНИ ==================== -->
+    <section class="screen" id="screen-gears">
+      <div class="guide-banner">
+        <div class="guide-steps">
+          <span class="step-badge"><span class="step-num">1</span> Увеличь количество шестерён в проверке ползунком</span>
+          <span>→</span>
+          <span class="step-badge"><span class="step-num">2</span> Нажми «Провести 100 проверок подряд!»</span>
+        </div>
+
+        <div class="info-wrap">
+          <button class="info-trigger" type="button">
+            <span class="info-icon-circle">i</span> О расчёте и данных
+          </button>
+          <div class="info-popover">
+            <p><strong>Что мы высчитываем:</strong> сколько деталей нужно отобрать до и после ремонта печи, чтобы естественный разброс металла не спрятал реальное улучшение качества, и каков шанс успешно доказать это улучшение.</p>
+            <p><strong>Какие данные вводятся:</strong> сколько шестерён берётся на проверку в каждую партию (от 10 до 180 штук) и на сколько микрометров печь стала меньше коробить деталь.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-layout">
+        <div>
+          <div class="card">
+            <h3 class="card-title">Сколько деталей взять на проверку?</h3>
+
+            <div class="slider-block">
+              <div class="slider-head">
+                <span>Размер каждой опытной партии</span>
+                <span class="slider-val" id="valGearsN">25 шт.</span>
+              </div>
+              <input type="range" id="rngGearsN" min="10" max="180" step="5" value="25">
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-head">
+                <span>На сколько реально улучшилась печь</span>
+                <span class="slider-val" id="valGearsDelta">4,0 мкм</span>
+              </div>
+              <input type="range" id="rngGearsDelta" min="2" max="10" step="0.5" value="4.0">
+            </div>
+
+            <button class="btn btn-action" id="btnRun100Trials">🔬 Провести 100 проверок подряд!</button>
+            <button class="btn btn-soft" style="width:100%;margin-top:8px;" id="btnSetOptimalN">Подобрать нужный размер партии автоматически</button>
+
+            <div style="margin-top:12px;">
+              <div style="font-size:12.5px;font-weight:600;display:flex;justify-content:space-between;">
+                <span>Из 100 комиссий заметили улучшение:</span>
+                <span id="lblMcScore" style="color:var(--blue);">23 из 100</span>
+              </div>
+              <div class="mc-dots" id="gearsMcGrid" title="Зелёный квадратик — проверка подтвердила пользу ремонта печи; серый — улучшение не заметили из-за малого числа деталей"></div>
+            </div>
+
+            <div id="gearsStatusBox" class="status-pill-box warn"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="stat-strip">
+            <div class="stat-box">
+              <div class="stat-label">Шанс доказать пользу ремонта</div>
+              <div class="stat-value" id="kpiGearsPower">22,7 %</div>
+              <div class="stat-hint">Надёжным считается шанс от 80 %</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Нужно шестерён для надёжного вывода</div>
+              <div class="stat-value" id="kpiGearsNeeded">124 шт.</div>
+              <div class="stat-hint">До ремонта и столько же после</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Главный плюс наладки печи</div>
+              <div class="stat-value" id="kpiGearsRef">Разброс ×0,5</div>
+              <div class="stat-hint">Детали стали вдвое ровнее друг к другу</div>
+            </div>
+          </div>
+
+          <div class="two-charts">
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-title">
+                <span>Как растёт шанс увидеть улучшение</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="cvGearsPower" class="chart-canvas tall"></canvas>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-title">
+                <span>Неровность шестерён до и после ремонта печи</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="cvGearsBox" class="chart-canvas tall"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <details class="math-drawer">
+            <summary>Открыть точные статистические критерии сравнения двух партий</summary>
+            <div class="drawer-body">
+              <table class="mini-table" id="tblGearsDetails"></table>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div><strong>Авторы:</strong> Азарко А.А., Ермалюгин Д.С., Бондаренко З.Д., Хацкевич А.Д.</div>
+      <div style="margin-top:3px;">БНТУ, ФИТР, гр. 10702325 • Интерактивный стенд к исследованию по ОАО «МАЗ» (2026)</div>
+    </footer>
+  </main>
+
+  <script src="data-maz.js?v=4"></script>
+  <script src="stats-engine.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>
